@@ -25,7 +25,7 @@
       </div>
       <div class="overview-right">
         <div class="overview-img-wrap">
-          <img src="<?= base_url('assets/img/overview.webp') ?>" alt="Overview BeritaSatu Malam Apresiasi" class="overview-img">
+          <img src="<?= base_url('assets/img/overview.webp') ?>" alt="Overview Beritasatu Satu Inspirasi 2026" class="overview-img">
         </div>
       </div>
     </div>

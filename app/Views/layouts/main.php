@@ -75,8 +75,8 @@
   <?php /* 9.1 Gallery Lightbox Modal */ ?>
   <?= $this->include('partials/gallery_modal') ?>
 
-  <?php /* 9.2 Persistent Floating Bottom Action Bar */ ?>
-  <?= $this->include('partials/floating_bottom') ?>
+  <?php /* 9.2 Persistent Floating Bottom Action Bar (Disabled for SIN) */ ?>
+  <?php //= $this->include('partials/floating_bottom') ?>
 
   <?php /* 10. Floating Back to Top Button */ ?>
   <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Kembali ke atas">

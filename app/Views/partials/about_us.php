@@ -2,7 +2,7 @@
   <div class="container">
     <div class="about-us-header">
       <h2 class="section-title about-us-title">
-        <span>Beritasatu Malam Apresiasi 2026</span>
+        <span>Beritasatu Satu Inspirasi 2026</span>
       </h2>
     </div>
 
@@ -36,7 +36,7 @@
 
       <div class="about-us-right">
         <div class="about-us-img-wrap">
-          <img src="<?= base_url('assets/img/bsma.webp') ?>" alt="BeritaSatu Malam Apresiasi 2026" class="about-us-img">
+          <img src="<?= base_url('assets/img/bsma.webp') ?>" alt="Beritasatu Satu Inspirasi 2026" class="about-us-img">
         </div>
       </div>
     </div>
