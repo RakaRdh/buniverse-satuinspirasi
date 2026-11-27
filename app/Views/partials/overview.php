@@ -3,7 +3,7 @@
     <div class="overview-grid">
       <div class="overview-left">
         <h2 class="section-title overview-title">
-          <span>Overview</span>
+          <span>Background</span>
         </h2>
         <div class="overview-body">
           <?php if (!empty($overview['intro'])): ?>
@@ -25,7 +25,7 @@
       </div>
       <div class="overview-right">
         <div class="overview-img-wrap">
-          <img src="<?= base_url('assets/img/overview.webp') ?>" alt="Overview Beritasatu Satu Inspirasi 2026" class="overview-img">
+          <img src="<?= base_url('assets/img/overview.webp') ?>" alt="Overview Beritasatu Award 2026" class="overview-img">
         </div>
       </div>
     </div>

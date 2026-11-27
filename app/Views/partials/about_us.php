@@ -1,8 +1,9 @@
 <section class="about-us-section" id="about-us">
   <div class="container">
+    <?php /* Temporarily commented out per user request (keep stats only)
     <div class="about-us-header">
       <h2 class="section-title about-us-title">
-        <span><?= esc($overview['title'] ?? 'Beritasatu Satu Inspirasi 2026') ?></span>
+        <span><?= esc($overview['title'] ?? 'Beritasatu Award 2026') ?></span>
       </h2>
     </div>
 
@@ -36,26 +37,27 @@
 
       <div class="about-us-right">
         <div class="about-us-img-wrap">
-          <img src="<?= base_url('assets/img/bsma.webp') ?>" alt="Beritasatu Satu Inspirasi 2026" class="about-us-img">
+          <img src="<?= base_url('assets/img/bsma.webp') ?>" alt="Beritasatu Award 2026" class="about-us-img">
         </div>
       </div>
     </div>
+    */ ?>
 
     <?php /* Banner Statistik yang dibungkus about-stats.webp plek ketiplek dengan ESG */ ?>
     <div class="about-stats-banner" id="aboutStatsRow">
       <div class="about-stats-inner">
-        <h3 class="about-stats-heading">Menggerakkan Perubahan Melalui Prestasi Nyata</h3>
+        <h3 class="about-stats-heading">Memimpin Perubahan, Menggerakkan Kemajuan </h3>
         <div class="about-stats-grid">
           <div class="about-stat-col">
-            <div class="map-stat-number" data-target="8" data-prefix="">8</div>
+            <div class="map-stat-number" data-target="13" data-prefix="">13</div>
             <div class="about-stat-label">CATEGORIES</div>
           </div>
-          <div class="about-stat-col">
+          <!-- <div class="about-stat-col">
             <div class="map-stat-number" data-target="27" data-prefix="&plusmn; ">&plusmn; 27</div>
             <div class="about-stat-label">WINNERS</div>
-          </div>
+          </div> -->
           <div class="about-stat-col">
-            <div class="map-stat-number" data-target="150" data-prefix="&plusmn;">&plusmn;150</div>
+            <div class="map-stat-number" data-target="100" data-prefix="&plusmn;">&plusmn;100</div>
             <div class="about-stat-label">AUDIENCES</div>
           </div>
         </div>

@@ -725,6 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  /* Disabled per user request: disable speaker modal on click/keydown
   // Attach listener to all speaker cards and tiles
   const speakerCards = document.querySelectorAll('.speaker-card, .speaker-tile');
   speakerCards.forEach(card => {
@@ -736,6 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+  */
 
   if (modalCloseBtn) {
     modalCloseBtn.addEventListener('click', closeSpeakerModal);

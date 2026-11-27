@@ -33,19 +33,19 @@ class Home extends BaseController
         $seo = [];
         $locations = null;
 
-        // Attempt live synchronization with BackendCMS REST API for Satu Inspirasi Event
-        $cacheKey = 'cms_live_event_satu-inspirasi-2026';
-        $backupKey = 'cms_live_event_satu-inspirasi-2026_bak';
+        // Attempt live synchronization with BackendCMS REST API for Beritasatu Award Event
+        $cacheKey = 'cms_live_event_beritasatu-award-2026';
+        $backupKey = 'cms_live_event_beritasatu-award-2026_bak';
         $isDev = (ENVIRONMENT === 'development');
         $noCache = $isDev || $this->request->getGet('nocache') !== null || $this->request->getGet('refresh') !== null;
         $live = $noCache ? null : cache($cacheKey);
 
         if ($live === null) {
             $apiUrls = [
-                'http://[::1]:8081/api/v1/event/satu-inspirasi-2026',
-                'http://127.0.0.1:8081/api/v1/event/satu-inspirasi-2026',
-                'http://localhost:8081/api/v1/event/satu-inspirasi-2026',
-                base_url('backend/api/v1/event/satu-inspirasi-2026'),
+                'http://[::1]:8081/api/v1/event/beritasatu-award-2026',
+                'http://127.0.0.1:8081/api/v1/event/beritasatu-award-2026',
+                'http://localhost:8081/api/v1/event/beritasatu-award-2026',
+                base_url('backend/api/v1/event/beritasatu-award-2026'),
             ];
 
             $fetched = null;

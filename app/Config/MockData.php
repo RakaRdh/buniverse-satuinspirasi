@@ -10,7 +10,7 @@ class MockData extends BaseConfig
      * Site General Information
      */
     public array $site = [
-        'title'       => 'Satu Inspirasi 2026',
+        'title'       => 'Beritasatu Award 2026',
         'theme'       => 'MENGGERAKKAN PERUBAHAN MELALUI PRESTASI NYATA',
         'dates'       => 'Kamis, 20 November 2026',
         'venue'       => 'Ballroom 1, Hotel Mulia Senayan',
@@ -21,7 +21,7 @@ class MockData extends BaseConfig
     ];
 
     /**
-     * Editorial Copy for Overview ("Satu Inspirasi 2026")
+     * Editorial Copy for Overview ("Beritasatu Award 2026")
      */
     public array $overview = [
         'badge'      => 'MENGGERAKKAN PERUBAHAN MELALUI PRESTASI NYATA',
@@ -29,7 +29,7 @@ class MockData extends BaseConfig
         'intro'      => 'Tahun 2025 menjadi momentum penting bagi pembangunan nasional. Di tengah tantangan global dan dinamika nasional yang terus berkembang, Pemerintah daerah serta pelaku industri terbukti memiliki peran sentral dalam menjaga stabilitas ekonomi, mendorong inovasi, sekaligus mempercepat pembangunan yang inklusif dan berkelanjutan.',
         'paragraphs' => [
             'Penghargaan ini diselenggarakan sebagai bentuk apresiasi atas dedikasi, inovasi, dan pencapaian para kepala daerah, pelaku industri serta para pemimpin yang telah menunjukkan kinerja luar biasa di bidangnya. Mereka telah berhasil menciptakan dampak nyata yang dirasakan oleh masyarakat sekaligus sukses juga menjadi agen perubahan.',
-            'Beritasatu.com kembali menggelar Satu Inspirasi 2026 dengan tema Memimpin Perubahan, Menggerakkan Kemajuan.',
+            'Beritasatu.com kembali menggelar Beritasatu Award 2026 dengan tema Memimpin Perubahan, Menggerakkan Kemajuan.',
             'Terdapat 8 kategori yang dibagikan dalam Governance (4 kategori) dan Private Sector (4 kategori). Harapannya, dengan apresiasi ini bisa menjadi suntikan motivasi bagi para penerima dan inspirasi bagi yang lain.'
         ]
     ];
