@@ -50,8 +50,9 @@
     <?php /* 2. Hero Section */ ?>
     <?= $this->include('partials/hero') ?>
 
-    <?php /* Wrapper with background bg.webp placed right under hero, covering all sections including footer */ ?>
+    <?php /* Wrapper with Moving Gradient WebGPU background placed right under hero, covering all sections including footer */ ?>
     <div class="content-bg-wrapper">
+      <canvas id="movingGradientCanvas" class="moving-gradient-bg" aria-hidden="true"></canvas>
       <?php /* 3. Overview Section */ ?>
       <?= $this->include('partials/overview') ?>
 
@@ -88,5 +89,6 @@
 
   <?php /* Interactive JavaScript */ ?>
   <script src="<?= base_url('assets/js/main.js') ?>?v=<?= file_exists(FCPATH . 'assets/js/main.js') ? filemtime(FCPATH . 'assets/js/main.js') : time() ?>"></script>
+  <script src="<?= base_url('assets/js/moving-gradient.js') ?>?v=<?= file_exists(FCPATH . 'assets/js/moving-gradient.js') ? filemtime(FCPATH . 'assets/js/moving-gradient.js') : time() ?>"></script>
 </body>
 </html>

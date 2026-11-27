@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 3600" preserveAspectRatio="none">
+  <defs>
+    <filter id="blur-soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="48" />
+    </filter>
+    <filter id="blur-med" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+
+    <linearGradient id="crimson-flow" x1="0.8" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#6b0002" />
+      <stop offset="45%" stop-color="#7a0002" />
+      <stop offset="100%" stop-color="#5a0002" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base #00000d -->
+  <rect width="1200" height="3600" fill="#00000d" />
+
+  <!-- Outer soft crimson aura (slimmer) -->
+  <path d="M 940 -120
+           C 810 120, 620 220, 580 540
+           C 540 860, 520 1080, 380 1280
+           C 240 1460, 180 1600, 200 1880
+           C 220 2160, 310 2280, 310 2580
+           C 310 2880, 210 3160, 80 3680
+           L 410 3680
+           C 540 3420, 600 3180, 590 2840
+           C 580 2520, 620 2320, 810 2200
+           C 980 2100, 1030 1850, 1010 1480
+           C 990 1120, 1000 680, 1180 -120 Z"
+        fill="#4d0001" filter="url(#blur-soft)" opacity="0.95" />
+
+  <!-- Main organic crimson ribbon (slimmer) -->
+  <path d="M 970 -100
+           C 850 150, 660 240, 620 550
+           C 580 860, 560 1080, 420 1280
+           C 280 1460, 220 1600, 240 1880
+           C 260 2160, 350 2290, 350 2580
+           C 350 2880, 250 3180, 120 3660
+           L 370 3660
+           C 500 3400, 550 3160, 540 2820
+           C 530 2500, 570 2300, 760 2180
+           C 930 2080, 970 1840, 950 1480
+           C 930 1130, 950 680, 1150 -100 Z"
+        fill="url(#crimson-flow)" filter="url(#blur-med)" />
+
+  <!-- Upper-middle brighter crimson oval highlight (slimmer) -->
+  <ellipse cx="775" cy="1120" rx="155" ry="580" transform="rotate(-4 775 1120)" fill="#a50006" opacity="0.58" filter="url(#blur-med)" />
+
+  <!-- Top-right corner subtle bright red accent -->
+  <ellipse cx="1140" cy="140" rx="100" ry="240" fill="#a80006" opacity="0.55" filter="url(#blur-med)" />
+
+  <!-- Bottom-left corner subtle bright red oval accent -->
+  <ellipse cx="60" cy="3280" rx="110" ry="360" transform="rotate(-12 60 3280)" fill="#a50006" opacity="0.58" filter="url(#blur-med)" />
+</svg>
