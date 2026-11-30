@@ -9,13 +9,13 @@
   if (!canvas) return;
 
   const PARAMS = {
-    detail: 1.78,
+    detail: 1.15,
     intensity: 4.29,
     twist: 0.04,
-    warp: 0.26,
-    zoom: 72,
+    warp: 0.40,
+    zoom: 68,
     rotationSpeed: 12,
-    morphSpeed: 3.74,
+    morphSpeed: 1.5,
     gradientBalance: 0,
     gradientMethod: 0,
     timeScale: 0.00085, // Balanced speed (faster than 0.00045, slightly gentler than 0.001)
@@ -240,7 +240,7 @@
     }
 
     float spreadCoordinate(float raw) {
-      return clamp((raw - 0.5) * 3.0 + 0.5, 0.0, 1.0);
+      return clamp((raw - 0.5) * 2.1 + 0.5, 0.0, 1.0);
     }
 
     float balanceRemap(float coordinate) {
@@ -297,7 +297,7 @@
       );
     }
 
-    // 4-stop gradient: #00000d (0.0 -> 0.52), #6b0002 (0.78), #a80006 (1.0)
+    // 4-stop gradient: #00000d (0.0 -> 0.36), #6b0002 (0.66), #a80006 (1.0)
     vec4 gradientAt(float t) {
       vec3 c0 = vec3(0.0, 0.0, 13.0 / 255.0);
       vec3 c1 = vec3(0.0, 0.0, 13.0 / 255.0);
@@ -307,12 +307,12 @@
       vec3 a = c0;
       vec3 b = c1;
       float start = 0.0;
-      float end = 0.52;
+      float end = 0.36;
 
-      if (t >= 0.78) {
-        a = c2; b = c3; start = 0.78; end = 1.0;
-      } else if (t >= 0.52) {
-        a = c1; b = c2; start = 0.52; end = 0.78;
+      if (t >= 0.66) {
+        a = c2; b = c3; start = 0.66; end = 1.0;
+      } else if (t >= 0.36) {
+        a = c1; b = c2; start = 0.36; end = 0.66;
       }
 
       float amount = clamp((t - start) / max(end - start, 0.0001), 0.0, 1.0);
