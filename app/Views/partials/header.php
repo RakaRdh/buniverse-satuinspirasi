@@ -19,10 +19,14 @@
             $navItems = !empty($site['nav_items']) ? $site['nav_items'] : [
                 ['label' => 'Home', 'url' => '#home'],
                 ['label' => 'Overview', 'url' => '#overview'],
-                ['label' => 'About Us', 'url' => '#about-us'],
                 ['label' => 'Categories', 'url' => '#categories'],
                 ['label' => 'Schedule', 'url' => '#schedule'],
             ];
+            $navItems = array_values(array_filter($navItems, static function ($item) {
+                $url = strtolower(trim((string) ($item['url'] ?? '')));
+                $label = strtolower(trim((string) ($item['label'] ?? '')));
+                return $url !== '#about-us' && $label !== 'about us';
+            }));
             foreach ($navItems as $idx => $item):
           ?>
             <a href="<?= esc($item['url']) ?>" class="nav-link <?= $idx === 0 ? 'active' : '' ?>">

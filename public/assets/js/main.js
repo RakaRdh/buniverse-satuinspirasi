@@ -467,6 +467,29 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    // Proportional anchor smooth-scroll for header & footer nav links
+    const anchorLinks = document.querySelectorAll('.site-nav .nav-link[href^="#"], .map-footer-nav .map-footer-nav-link[href^="#"], .brand-logo-link[href^="#"]');
+    anchorLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+
+        e.preventDefault();
+        if (href === '#home') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const offset = window.innerWidth <= 768 ? 12 : 20;
+          const targetTop = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - offset);
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
+        if (window.history && typeof window.history.pushState === 'function') {
+          window.history.pushState(null, '', href);
+        }
+      });
+    });
+
     // ScrollSpy: Update active state on nav-links based on current visible section
     const navLinks = document.querySelectorAll('.site-nav .nav-link');
     const updateActiveNav = () => {

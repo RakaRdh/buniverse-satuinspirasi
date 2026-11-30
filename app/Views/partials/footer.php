@@ -37,7 +37,6 @@ $ttUrl = !empty($socials['tiktok']) ? $socials['tiktok'] : 'https://tiktok.com';
         <nav class="map-footer-nav" aria-label="Footer Navigation">
           <a href="#home" class="map-footer-nav-link">HOME</a>
           <a href="#overview" class="map-footer-nav-link">OVERVIEW</a>
-          <a href="#about-us" class="map-footer-nav-link">ABOUT US</a>
           <a href="#categories" class="map-footer-nav-link">CATEGORIES</a>
           <a href="#schedule" class="map-footer-nav-link">SCHEDULE</a>
         </nav>
