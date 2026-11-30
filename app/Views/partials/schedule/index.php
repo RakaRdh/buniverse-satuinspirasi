@@ -49,26 +49,28 @@ $venueLine2 = !empty($vParts[1]) ? $vParts[1] : 'Hotel Mulia Senayan';
 // Items list from database schedule day_1
 $scheduleItems = !empty($schedule['day_1']['items']) ? $schedule['day_1']['items'] : (!empty($schedule['day_1']['sessions']) ? $schedule['day_1']['sessions'] : []);
 
-// Format time: ambil dari jadwal jam pertama banget di data schedule
+// Format time: ambil dari jadwal kedua di data schedule (e.g. Pembukaan MC 19.00 WIB), fallback ke pertama jika hanya ada 1
 $eventTime = '';
 if (!empty($scheduleItems)) {
-    // Cari waktu mulai paling awal dari sesi pertama yang memiliki waktu
+    $timedValues = [];
     foreach ($scheduleItems as $sess) {
         if (!empty($sess['start_time'])) {
             $st = str_replace(':', '.', substr(trim($sess['start_time']), 0, 5));
-            $eventTime = $st . ' WIB';
-            break;
+            $timedValues[] = $st . ' WIB';
         } elseif (!empty($sess['time'])) {
             // Jika format time e.g. "06:00 PM - 07:00 PM" atau "18:00 WIB"
             $tParts = explode('-', $sess['time']);
-            $firstPart = trim($tParts[0]);
-            $eventTime = $firstPart;
-            break;
+            $timedValues[] = trim($tParts[0]);
         }
+    }
+    if (count($timedValues) >= 2) {
+        $eventTime = $timedValues[1];
+    } elseif (!empty($timedValues)) {
+        $eventTime = $timedValues[0];
     }
 }
 if (empty($eventTime)) {
-    $eventTime = '18.00 WIB';
+    $eventTime = '19.00 WIB';
 }
 $tBits = explode(' ', trim($eventTime));
 $timeVal = $tBits[0] ?? '18.00';

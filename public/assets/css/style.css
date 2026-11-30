@@ -665,7 +665,7 @@ button {
 
 .overview-body p {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.65;
   color: #ffffff;
   font-weight: 500;
@@ -809,28 +809,23 @@ button {
   margin-bottom: 32px;
 }
 
-.categories-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  position: relative;
+.categories-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
-/* Vertical divider between Governance and Private Sector */
-.categories-grid::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background-color: rgba(255, 255, 255, 0.4);
-  transform: translateX(-50%);
+.categories-divider {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  margin: 0;
+  width: 100%;
 }
 
 .category-block {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .category-heading {
@@ -839,82 +834,100 @@ button {
   font-weight: 700;
   color: #ffffff;
   letter-spacing: 0.5px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  text-align: center;
 }
 
 .category-description {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
   color: #ffffff;
   margin-bottom: 28px;
-  min-height: 50px;
+  max-width: 780px;
+  text-align: center;
 }
 
 .category-subgroups {
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  display: grid;
   gap: 28px;
+}
+
+.category-subgroups-2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.category-subgroups-1col {
+  grid-template-columns: 1fr;
 }
 
 .category-subgroup {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-left: 14px;
-  border-left: 2px solid rgba(255, 255, 255, 0.3);
 }
 
 .category-subheading {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.95);
+  color: #ffffff;
+  background-color: var(--bsa-primary-6, #ec1d23);
   letter-spacing: 0.3px;
-  margin: 0 0 4px 0;
+  margin: 0;
+  padding: 13px 20px;
+  border-radius: 6px;
   line-height: 1.4;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
 }
 
 .category-pills {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
 }
 
 .category-pill {
-  display: inline-block;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   background-color: var(--bsa-secondary-2, #e7c2c2);
   color: var(--bsa-secondary-10, #450000);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.3px;
-  padding: 10px 22px;
-  border-radius: 8px;
+  padding: 12px 20px;
+  border-radius: 6px;
   text-transform: uppercase;
   white-space: normal;
   line-height: 1.35;
-  max-width: 100%;
   border: none;
+  text-align: center;
 }
 
 @media (max-width: 768px) {
-  .category-subgroups {
-    gap: 22px;
+  .categories-layout {
+    gap: 32px;
   }
 
-  .category-subgroup {
-    padding-left: 12px;
+  .category-subgroups-2col {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .category-subheading {
-    font-size: 15px;
+    font-size: 14px;
+    padding: 11px 16px;
   }
 
   .category-pill {
-    font-size: 14px;
-    padding: 9px 16px;
+    font-size: 13px;
+    padding: 11px 16px;
   }
 }
 
@@ -5853,8 +5866,8 @@ button {
   margin-bottom: 40px;
   width: 100%;
   min-height: 220px;
-  border-radius: 20px;
-  border: 2px solid var(--bsa-primary-4, #ef5f5f);
+  border-radius: 16px;
+  border: none;
   overflow: hidden;
   background-image: url('../img/schedule.webp');
   background-size: cover;
@@ -5864,6 +5877,7 @@ button {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* Red Primary Filter Overlay on schedule.webp */
