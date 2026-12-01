@@ -53,6 +53,9 @@
     <?php /* Wrapper with Moving Gradient WebGPU background placed right under hero, covering all sections including footer */ ?>
     <div class="content-bg-wrapper">
       <canvas id="movingGradientCanvas" class="moving-gradient-bg" aria-hidden="true"></canvas>
+      <?php /* 2.5 Highlights Section (Uncomment after the show) */ ?>
+      <?= $this->include('partials/highlights') ?>
+
       <?php /* 3. Overview Section */ ?>
       <?= $this->include('partials/overview') ?>
 

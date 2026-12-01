@@ -36,6 +36,8 @@ $ttUrl = !empty($socials['tiktok']) ? $socials['tiktok'] : 'https://tiktok.com';
         <!-- Footer Nav Links -->
         <nav class="map-footer-nav" aria-label="Footer Navigation">
           <a href="#home" class="map-footer-nav-link">HOME</a>
+          <!-- Uncomment when Highlights section is enabled after the show: -->
+          <a href="#highlights" class="map-footer-nav-link">HIGHLIGHT</a>
           <a href="#overview" class="map-footer-nav-link">OVERVIEW</a>
           <a href="#categories" class="map-footer-nav-link">CATEGORIES</a>
           <a href="#schedule" class="map-footer-nav-link">SCHEDULE</a>

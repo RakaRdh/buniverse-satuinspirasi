@@ -18,6 +18,8 @@
           <?php
             $navItems = !empty($site['nav_items']) ? $site['nav_items'] : [
                 ['label' => 'Home', 'url' => '#home'],
+                // Uncomment when Highlights section is enabled after the show:
+                ['label' => 'Highlight', 'url' => '#highlights'],
                 ['label' => 'Overview', 'url' => '#overview'],
                 ['label' => 'Categories', 'url' => '#categories'],
                 ['label' => 'Schedule', 'url' => '#schedule'],

@@ -366,6 +366,14 @@ class Home extends BaseController
                 'is_active' => false,
                 'items' => [],
             ];
+            if (!empty($highlights['items']) && is_array($highlights['items'])) {
+                foreach ($highlights['items'] as &$hlItem) {
+                    if (!empty($hlItem['thumbnail_url'])) {
+                        $hlItem['thumbnail_url'] = $fixUrl($hlItem['thumbnail_url']);
+                    }
+                }
+                unset($hlItem);
+            }
 
             // Sync speakers if database has them
             if (!empty($live['speakers']) && count($live['speakers']) > 0) {
@@ -701,7 +709,7 @@ class Home extends BaseController
      */
     private function fetchNewsFromPortal(string $portal, int $limit = 4): ?array
     {
-        $cacheKey = 'ids_news_' . $portal . '_limit' . $limit . '_v8';
+        $cacheKey = 'bsa_news_' . $portal . '_limit' . $limit . '_v1';
         $cached = cache($cacheKey);
         if ($cached !== null) {
             return !empty($cached) ? $cached : null;
@@ -709,7 +717,7 @@ class Home extends BaseController
 
         $portalUrls = [
             'investor' => "https://api.investor.id/article/type=latest&num={$limit}&tag=investor-daily-summit-2026&page=1",
-            'beritasatu' => "https://api.beritasatu.com/v4/article/type:bytag/tag:investor-daily-summit/start:0/limit:{$limit}",
+            'beritasatu' => "https://api.beritasatu.com/v4/article/type:bytag/tag:satu-inspirasi/start:0/limit:{$limit}",
             'jakartaglobe' => "https://api.jakartaglobe.id/apiweb-v2/search/keyword=investor-daily-summit&num={$limit}&page=0",
             'datasatu' => "http://172.20.70.195:8607/article/type:bytag/tag:investor-daily-summit/start:0/limit:{$limit}",
             'overview' => "http://172.20.70.195:8607/article/type:bytag/tag:investor-daily-summit/start:0/limit:100",

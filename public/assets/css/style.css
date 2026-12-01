@@ -628,6 +628,7 @@ button {
   border-radius: 2px;
 }
 
+.bsa-highlights-section,
 .overview-section,
 .about-us-section,
 .categories-section,
@@ -3886,6 +3887,7 @@ button {
     border-bottom: none !important;
   }
 
+  .bsa-highlights-section,
   .overview-section,
   .about-us-section,
   .categories-section,
@@ -5982,5 +5984,223 @@ button {
 
   .schedule-col-sub {
     font-size: 18px;
+  }
+}
+
+/* ==========================================================================
+   BSA Highlights Section (News, YouTube, Instagram Reels)
+   ========================================================================== */
+.bsa-highlights-section {
+  position: relative;
+  width: 100%;
+  padding: 60px 0 40px 0;
+}
+
+.bsa-highlights-header {
+  margin-bottom: 32px;
+}
+
+.bsa-highlights-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.bsa-highlight-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.bsa-highlight-group-title {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.bsa-highlight-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.bsa-highlight-more-btn:hover {
+  background: var(--bsa-primary-6, #ec1d23);
+  border-color: var(--bsa-primary-6, #ec1d23);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.bsa-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.bsa-highlight-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #140406;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bsa-highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+}
+
+.bsa-highlight-card-blur-bg {
+  position: absolute;
+  inset: -18px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.75);
+  transform: scale(1.12);
+  z-index: 0;
+}
+
+.bsa-highlight-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transition: transform 0.35s ease;
+}
+
+.bsa-highlight-card-img.is-reels {
+  object-fit: contain;
+}
+
+.bsa-highlight-card:hover .bsa-highlight-card-img:not(.is-reels) {
+  transform: scale(1.04);
+}
+
+.bsa-highlight-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0.05) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.bsa-highlight-card-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 14px 16px;
+}
+
+.bsa-highlight-card-title {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.bsa-highlight-empty {
+  padding: 20px 24px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.bsa-highlight-empty p {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+}
+
+@media (max-width: 992px) {
+  .bsa-highlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .bsa-highlights-section {
+    padding: 44px 0 28px 0;
+  }
+
+  .bsa-highlights-groups {
+    gap: 32px;
+  }
+
+  .bsa-highlight-group-title {
+    font-size: 19px;
+  }
+
+  .bsa-highlight-more-btn {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  .bsa-highlight-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 14px;
+    margin: 0 -16px;
+    padding: 0 16px 8px 16px;
+  }
+
+  .bsa-highlight-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bsa-highlight-card {
+    flex: 0 0 82%;
+    max-width: 82%;
+    scroll-snap-align: start;
+  }
+
+  .bsa-highlight-card-title {
+    font-size: 14px;
   }
 }
