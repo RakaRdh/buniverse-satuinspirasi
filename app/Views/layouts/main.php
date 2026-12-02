@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <?php
     $metaTitle = !empty($seo['meta_title']) ? $seo['meta_title'] : $site['title'];
-    $metaDesc  = !empty($seo['meta_description']) ? $seo['meta_description'] : ($site['title'] . '. ' . $site['dates'] . ' di ' . $site['venue'] . '. Forum investasi terbesar di Indonesia.');
+    $metaDesc  = !empty($seo['meta_description']) ? $seo['meta_description'] : ($site['title'] . '. ' . $site['dates'] . ' di ' . $site['venue'] . '. Beritasatu Awards 2026');
     $ogImage   = !empty($seo['og_image_url']) ? $seo['og_image_url'] : base_url('assets/img/image1.png');
   ?>
   <title><?= esc($metaTitle) ?></title>
@@ -72,15 +72,6 @@
       <?= $this->include('partials/footer') ?>
     </div>
   </main>
-
-  <?php /* 9. Speaker Detail Modal */ ?>
-  <?= $this->include('partials/speaker_modal') ?>
-
-  <?php /* 9.1 Gallery Lightbox Modal */ ?>
-  <?= $this->include('partials/gallery_modal') ?>
-
-  <?php /* 9.2 Persistent Floating Bottom Action Bar (Disabled for SIN) */ ?>
-  <?php //= $this->include('partials/floating_bottom') ?>
 
   <?php /* 10. Floating Back to Top Button */ ?>
   <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Kembali ke atas">
