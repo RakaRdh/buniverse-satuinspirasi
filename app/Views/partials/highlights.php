@@ -82,7 +82,7 @@
           </div>
 
           <?php if (!empty($group['items'])): ?>
-            <div class="bsa-highlight-grid">
+            <div class="bsa-highlight-grid <?= $group['is_reels'] ? 'is-reels-grid' : '' ?>">
               <?php foreach ($group['items'] as $item):
                 if ($group['key'] === 'news') {
                     $rawImg = $item['image'] ?? '';
@@ -95,14 +95,13 @@
                 $cardTitle = $item['title'] ?? '';
               ?>
                 <a href="<?= esc($targetUrl) ?>" target="_blank" rel="noopener noreferrer" class="bsa-highlight-card <?= $group['is_reels'] ? 'is-reels' : '' ?>" title="<?= esc($cardTitle) ?>">
-                  <?php if ($group['is_reels']): ?>
-                    <div class="bsa-highlight-card-blur-bg" style="background-image: url('<?= esc($imgSrc) ?>');" aria-hidden="true"></div>
-                  <?php endif; ?>
                   <img src="<?= esc($imgSrc) ?>" alt="<?= esc($cardTitle) ?>" class="bsa-highlight-card-img <?= $group['is_reels'] ? 'is-reels' : '' ?>" loading="lazy">
-                  <div class="bsa-highlight-card-overlay" aria-hidden="true"></div>
-                  <div class="bsa-highlight-card-content">
-                    <h4 class="bsa-highlight-card-title"><?= esc($cardTitle) ?></h4>
-                  </div>
+                  <?php if (!$group['is_reels']): ?>
+                    <div class="bsa-highlight-card-overlay" aria-hidden="true"></div>
+                    <div class="bsa-highlight-card-content">
+                      <h4 class="bsa-highlight-card-title"><?= esc($cardTitle) ?></h4>
+                    </div>
+                  <?php endif; ?>
                 </a>
               <?php endforeach; ?>
             </div>

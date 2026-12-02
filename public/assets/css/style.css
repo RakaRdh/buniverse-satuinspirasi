@@ -6091,11 +6091,33 @@ button {
   transition: transform 0.35s ease;
 }
 
-.bsa-highlight-card-img.is-reels {
-  object-fit: contain;
+.bsa-highlight-grid.is-reels-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
 }
 
-.bsa-highlight-card:hover .bsa-highlight-card-img:not(.is-reels) {
+.bsa-highlight-card.is-reels {
+  width: auto;
+  min-width: 180px;
+  max-width: 100%;
+  height: clamp(300px, 28vw, 380px);
+  aspect-ratio: auto;
+  flex: 0 0 auto;
+}
+
+.bsa-highlight-card-img.is-reels {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
+}
+
+.bsa-highlight-card:hover .bsa-highlight-card-img {
   transform: scale(1.04);
 }
 
@@ -6198,6 +6220,17 @@ button {
     flex: 0 0 82%;
     max-width: 82%;
     scroll-snap-align: start;
+  }
+
+  .bsa-highlight-grid.is-reels-grid {
+    flex-wrap: nowrap;
+  }
+
+  .bsa-highlight-card.is-reels {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    height: 320px;
   }
 
   .bsa-highlight-card-title {
