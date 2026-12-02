@@ -427,6 +427,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 3.1 Gallery Grid Page Lightbox (/gallery)
+  const galleryGridCards = document.querySelectorAll('.bsa-gallery-grid-card');
+  if (galleryGridCards.length > 0 && galleryModal) {
+    const closeGridModal = () => {
+      galleryModal.classList.remove('is-open');
+      galleryModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    galleryGridCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const imgUrl = card.getAttribute('data-image');
+        const caption = card.getAttribute('data-caption') || '';
+        if (imgUrl && modalImg) {
+          modalImg.src = imgUrl;
+          modalImg.alt = caption;
+        }
+        if (modalCaption) {
+          modalCaption.textContent = caption;
+          const modalInfo = galleryModal.querySelector('.gallery-modal-info');
+          if (modalInfo) modalInfo.style.display = caption ? '' : 'none';
+        }
+        galleryModal.classList.add('is-open');
+        galleryModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    if (modalClose) modalClose.addEventListener('click', closeGridModal);
+    if (modalOverlay) modalOverlay.addEventListener('click', closeGridModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && galleryModal.classList.contains('is-open')) {
+        closeGridModal();
+      }
+    });
+  }
+
   // 4. Mobile Nav Toggle & Drawer
   const navToggle = document.getElementById('navToggle');
   const navCloseBtn = document.getElementById('navCloseBtn');

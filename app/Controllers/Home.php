@@ -8,6 +8,16 @@ class Home extends BaseController
 {
     public function index(): string
     {
+        return view('home', $this->loadEventData(true));
+    }
+
+    public function gallery(): string
+    {
+        return view('gallery', $this->loadEventData(false));
+    }
+
+    private function loadEventData(bool $includeNews = true): array
+    {
         $mock = config(MockData::class);
 
         $site = $mock->site;
@@ -16,11 +26,11 @@ class Home extends BaseController
         $speakers = $mock->speakers;
         $schedule = $mock->schedule;
         $gallery = $mock->gallery;
-        $relatedNewsInvestor = $this->fetchNewsFromPortal('investor', 4) ?: [];
-        $relatedNewsBeritaSatu = $this->fetchNewsFromPortal('beritasatu', 4) ?: [];
-        $relatedNewsJakartaGlobe = $this->fetchNewsFromPortal('jakartaglobe', 4) ?: [];
-        $relatedNewsDatasatu = $this->fetchNewsFromPortal('datasatu', 4) ?: [];
-        $summaryNews = $this->fetchNewsFromPortal('overview', 100) ?: [];
+        $relatedNewsInvestor = $includeNews ? ($this->fetchNewsFromPortal('investor', 4) ?: []) : [];
+        $relatedNewsBeritaSatu = $includeNews ? ($this->fetchNewsFromPortal('beritasatu', 4) ?: []) : [];
+        $relatedNewsJakartaGlobe = $includeNews ? ($this->fetchNewsFromPortal('jakartaglobe', 4) ?: []) : [];
+        $relatedNewsDatasatu = $includeNews ? ($this->fetchNewsFromPortal('datasatu', 4) ?: []) : [];
+        $summaryNews = $includeNews ? ($this->fetchNewsFromPortal('overview', 100) ?: []) : [];
         $relatedNews = $relatedNewsInvestor;
         $sponsors = $mock->sponsors;
 
@@ -700,7 +710,7 @@ class Home extends BaseController
             'seo' => $seo,
         ];
 
-        return view('home', $data);
+        return $data;
     }
 
     /**

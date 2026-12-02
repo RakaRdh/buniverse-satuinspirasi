@@ -29,9 +29,13 @@
                 $label = strtolower(trim((string) ($item['label'] ?? '')));
                 return $url !== '#about-us' && $label !== 'about us';
             }));
+            $isSubPage = trim(uri_string(), '/') !== '';
+            $anchorPrefix = $isSubPage ? base_url('/') : '';
             foreach ($navItems as $idx => $item):
+              $rawUrl = (string) ($item['url'] ?? '');
+              $href = ($isSubPage && str_starts_with($rawUrl, '#')) ? ($anchorPrefix . $rawUrl) : $rawUrl;
           ?>
-            <a href="<?= esc($item['url']) ?>" class="nav-link <?= $idx === 0 ? 'active' : '' ?>">
+            <a href="<?= esc($href) ?>" class="nav-link <?= (!$isSubPage && $idx === 0) ? 'active' : '' ?>">
               <?= esc($item['label']) ?>
             </a>
           <?php endforeach; ?>

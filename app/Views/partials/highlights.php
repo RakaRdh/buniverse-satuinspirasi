@@ -21,11 +21,15 @@
           }
       }
 
-      if ($platform === 'youtube' && count($youtubeItems) < 4) {
+      if ($platform === 'youtube' && count($youtubeItems) < 3) {
           $youtubeItems[] = $hl;
       } elseif ($platform === 'instagram' && count($reelsItems) < 4) {
           $reelsItems[] = $hl;
       }
+  }
+
+  if (empty($newsItems) && empty($youtubeItems) && empty($reelsItems)) {
+      return;
   }
 
   // Hardcoded "Selengkapnya" links for YouTube & Instagram Reels
@@ -69,6 +73,7 @@
 
     <div class="bsa-highlights-groups">
       <?php foreach ($highlightGroups as $group): ?>
+        <?php if (empty($group['items'])) continue; ?>
         <div class="bsa-highlight-group" data-highlight-group="<?= esc($group['key']) ?>">
           <div class="bsa-highlight-group-header">
             <h3 class="bsa-highlight-group-title"><?= esc($group['title']) ?></h3>
@@ -81,35 +86,37 @@
             </a>
           </div>
 
-          <?php if (!empty($group['items'])): ?>
-            <div class="bsa-highlight-grid <?= $group['is_reels'] ? 'is-reels-grid' : '' ?>">
-              <?php foreach ($group['items'] as $item):
-                if ($group['key'] === 'news') {
-                    $rawImg = $item['image'] ?? '';
-                    $imgSrc = preg_match('#^https?://#i', $rawImg) ? $rawImg : base_url('assets/img/' . ($rawImg ?: 'overview.webp'));
-                    $targetUrl = $item['url'] ?? $newsMoreUrl;
-                } else {
-                    $imgSrc = $item['thumbnail_url'] ?? base_url('assets/img/overview.webp');
-                    $targetUrl = $item['watch_url'] ?? ($item['youtube_url'] ?? $group['more_url']);
-                }
-                $cardTitle = $item['title'] ?? '';
-              ?>
-                <a href="<?= esc($targetUrl) ?>" target="_blank" rel="noopener noreferrer" class="bsa-highlight-card <?= $group['is_reels'] ? 'is-reels' : '' ?>" title="<?= esc($cardTitle) ?>">
-                  <img src="<?= esc($imgSrc) ?>" alt="<?= esc($cardTitle) ?>" class="bsa-highlight-card-img <?= $group['is_reels'] ? 'is-reels' : '' ?>" loading="lazy">
-                  <?php if (!$group['is_reels']): ?>
-                    <div class="bsa-highlight-card-overlay" aria-hidden="true"></div>
-                    <div class="bsa-highlight-card-content">
-                      <h4 class="bsa-highlight-card-title"><?= esc($cardTitle) ?></h4>
-                    </div>
-                  <?php endif; ?>
-                </a>
-              <?php endforeach; ?>
-            </div>
-          <?php else: ?>
-            <div class="bsa-highlight-empty">
-              <p><?= esc($group['empty']) ?></p>
-            </div>
-          <?php endif; ?>
+          <div class="bsa-highlight-grid <?= $group['is_reels'] ? 'is-reels-grid' : ($group['key'] === 'youtube' ? 'is-youtube-grid' : '') ?>">
+            <?php foreach ($group['items'] as $item):
+              if ($group['key'] === 'news') {
+                  $rawImg = $item['image'] ?? '';
+                  $imgSrc = preg_match('#^https?://#i', $rawImg) ? $rawImg : base_url('assets/img/' . ($rawImg ?: 'overview.webp'));
+                  $targetUrl = $item['url'] ?? $newsMoreUrl;
+              } else {
+                  $imgSrc = $item['thumbnail_url'] ?? base_url('assets/img/overview.webp');
+                  $targetUrl = $item['watch_url'] ?? ($item['youtube_url'] ?? $group['more_url']);
+              }
+              $cardTitle = $item['title'] ?? '';
+            ?>
+              <a href="<?= esc($targetUrl) ?>" target="_blank" rel="noopener noreferrer" class="bsa-highlight-card <?= $group['is_reels'] ? 'is-reels' : ($group['key'] === 'youtube' ? 'is-youtube' : '') ?>" title="<?= esc($cardTitle) ?>">
+                <img src="<?= esc($imgSrc) ?>" alt="<?= esc($cardTitle) ?>" class="bsa-highlight-card-img <?= $group['is_reels'] ? 'is-reels' : '' ?>" loading="lazy">
+                <?php if ($group['key'] === 'youtube'): ?>
+                  <span class="bsa-highlight-yt-badge" aria-hidden="true">
+                    <svg viewBox="0 0 68 48" width="54" height="38">
+                      <path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#FF0000"/>
+                      <path d="M45 24L27 14v20" fill="#FFFFFF"/>
+                    </svg>
+                  </span>
+                <?php endif; ?>
+                <?php if (!$group['is_reels']): ?>
+                  <div class="bsa-highlight-card-overlay" aria-hidden="true"></div>
+                  <div class="bsa-highlight-card-content">
+                    <h4 class="bsa-highlight-card-title"><?= esc($cardTitle) ?></h4>
+                  </div>
+                <?php endif; ?>
+              </a>
+            <?php endforeach; ?>
+          </div>
         </div>
       <?php endforeach; ?>
     </div>

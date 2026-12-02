@@ -18,6 +18,7 @@ $routes->setTranslateURIDashes(false);
 $routes->set404Override();
 
 $routes->match(['get', 'head'], '/', 'Home::index');
+$routes->get('gallery', 'Home::gallery');
 $routes->post('api/track-ticket', 'Home::trackTicket');
 $routes->match(['get', 'post'], 'api/clear-cache', 'Home::clearCache');
 

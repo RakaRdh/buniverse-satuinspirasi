@@ -56,6 +56,9 @@
       <?php /* 2.5 Highlights Section (Uncomment after the show) */ ?>
       <?= $this->include('partials/highlights') ?>
 
+      <?php /* 7. Gallery Section */ ?>
+      <?= $this->include('partials/gallery') ?>
+
       <?php /* 3. Overview Section */ ?>
       <?= $this->include('partials/overview') ?>
 

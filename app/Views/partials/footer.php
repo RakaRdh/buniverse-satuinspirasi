@@ -34,13 +34,14 @@ $ttUrl = !empty($socials['tiktok']) ? $socials['tiktok'] : 'https://tiktok.com';
         </a>
 
         <!-- Footer Nav Links -->
+        <?php $footerAnchorPrefix = (trim(uri_string(), '/') !== '') ? base_url('/') : ''; ?>
         <nav class="map-footer-nav" aria-label="Footer Navigation">
-          <a href="#home" class="map-footer-nav-link">HOME</a>
+          <a href="<?= esc($footerAnchorPrefix) ?>#home" class="map-footer-nav-link">HOME</a>
           <!-- Uncomment when Highlights section is enabled after the show: -->
-          <a href="#highlights" class="map-footer-nav-link">HIGHLIGHT</a>
-          <a href="#overview" class="map-footer-nav-link">OVERVIEW</a>
-          <a href="#categories" class="map-footer-nav-link">CATEGORIES</a>
-          <a href="#schedule" class="map-footer-nav-link">SCHEDULE</a>
+          <a href="<?= esc($footerAnchorPrefix) ?>#highlights" class="map-footer-nav-link">HIGHLIGHT</a>
+          <a href="<?= esc($footerAnchorPrefix) ?>#overview" class="map-footer-nav-link">OVERVIEW</a>
+          <a href="<?= esc($footerAnchorPrefix) ?>#categories" class="map-footer-nav-link">CATEGORIES</a>
+          <a href="<?= esc($footerAnchorPrefix) ?>#schedule" class="map-footer-nav-link">SCHEDULE</a>
         </nav>
       </div>
 
