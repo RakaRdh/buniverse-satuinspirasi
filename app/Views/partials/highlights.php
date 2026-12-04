@@ -55,7 +55,7 @@
       ],
       [
           'key'      => 'reels',
-          'title'    => 'Reels',
+          'title'    => 'Social Media',
           'more_url' => $reelsMoreUrl,
           'items'    => $reelsItems,
           'is_reels' => true,
@@ -67,7 +67,7 @@
   <div class="container">
     <div class="bsa-highlights-header">
       <h2 class="section-title bsa-highlights-title">
-        <span>Highlight</span>
+        <span>Highlights</span>
       </h2>
     </div>
 

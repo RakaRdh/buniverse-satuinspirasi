@@ -63,11 +63,12 @@ if (!empty($scheduleItems)) {
             $timedValues[] = trim($tParts[0]);
         }
     }
-    if (count($timedValues) >= 2) {
-        $eventTime = $timedValues[1];
-    } elseif (!empty($timedValues)) {
-        $eventTime = $timedValues[0];
-    }
+    $eventTime = $timedValues[0];
+    // if (count($timedValues) >= 2) {
+    //     $eventTime = $timedValues[1];
+    // } elseif (!empty($timedValues)) {
+    //     $eventTime = $timedValues[0];
+    // }
 }
 if (empty($eventTime)) {
     $eventTime = '19.00 WIB';
@@ -127,9 +128,9 @@ $timeUnit = !empty($tBits[1]) ? $tBits[1] : 'WIB';
           // Format single start time or range
           $timeDisplay = '';
           if (!empty($item['start_time'])) {
-              $timeDisplay = substr($item['start_time'], 0, 5) . ' WIB';
+              $timeDisplay = str_replace(':', '.', substr(trim($item['start_time']), 0, 5)) . ' WIB';
           } elseif (!empty($item['time'])) {
-              $timeDisplay = $item['time'];
+              $timeDisplay = str_replace(':', '.', $item['time']);
           }
         ?>
           <div class="schedule-row map-schedule-row <?= !empty($item['is_break']) ? 'is-break' : '' ?>">

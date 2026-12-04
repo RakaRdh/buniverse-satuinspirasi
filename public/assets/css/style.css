@@ -1414,6 +1414,11 @@ button {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
+img[alt="BTV"].map-brand-logo {
+  height: 28px;
+  max-height: 30px;
+}
+
 .map-brand-logo:hover {
   opacity: 1;
 }
@@ -1462,6 +1467,11 @@ button {
 
   .map-brand-logo {
     height: 18px;
+  }
+
+  img[alt="BTV"].map-brand-logo {
+    height: 23px;
+    max-height: 25px;
   }
 }
 
@@ -6177,6 +6187,7 @@ button {
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
