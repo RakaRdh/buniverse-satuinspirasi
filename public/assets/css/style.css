@@ -6127,27 +6127,23 @@ img[alt="BTV"].map-brand-logo {
 }
 
 .bsa-highlight-grid.is-reels-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .bsa-highlight-card.is-reels {
-  width: auto;
-  min-width: 180px;
-  max-width: 100%;
-  height: clamp(300px, 28vw, 380px);
+  width: 100%;
+  height: auto;
   aspect-ratio: auto;
-  flex: 0 0 auto;
 }
 
 .bsa-highlight-card-img.is-reels {
   position: relative;
   inset: auto;
-  width: auto;
-  height: 100%;
-  max-width: none;
+  width: 100%;
+  height: auto;
   object-fit: cover;
   display: block;
 }
@@ -6209,7 +6205,7 @@ img[alt="BTV"].map-brand-logo {
 }
 
 @media (max-width: 992px) {
-  .bsa-highlight-grid {
+  .bsa-highlight-grid:not(.is-reels-grid):not(.is-youtube-grid):not(.is-news-grid) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
@@ -6259,6 +6255,7 @@ img[alt="BTV"].map-brand-logo {
   }
 
   .bsa-highlight-grid.is-reels-grid {
+    display: flex;
     flex-wrap: nowrap;
   }
 
@@ -6267,6 +6264,11 @@ img[alt="BTV"].map-brand-logo {
     width: auto;
     max-width: none;
     height: 320px;
+  }
+
+  .bsa-highlight-card-img.is-reels {
+    width: auto;
+    height: 100%;
   }
 
   .bsa-highlight-card-title {

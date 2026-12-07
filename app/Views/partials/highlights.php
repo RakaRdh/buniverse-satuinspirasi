@@ -86,7 +86,7 @@
             </a>
           </div>
 
-          <div class="bsa-highlight-grid <?= $group['is_reels'] ? 'is-reels-grid' : ($group['key'] === 'youtube' ? 'is-youtube-grid' : ($group['key'] === 'news' ? 'is-news-grid' : '')) ?>">
+          <div class="bsa-highlight-grid <?= $group['is_reels'] ? 'is-reels-grid' : ($group['key'] === 'youtube' ? 'is-youtube-grid' : ($group['key'] === 'news' && count($group['items']) === 3 ? 'is-news-grid' : '')) ?>">
             <?php foreach ($group['items'] as $item):
               if ($group['key'] === 'news') {
                   $rawImg = $item['image'] ?? '';
