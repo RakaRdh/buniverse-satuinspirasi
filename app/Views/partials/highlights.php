@@ -1,6 +1,6 @@
 <?php
-  // 1. News items from BeritaSatu API (tag: satu-inspirasi, max 4)
-  $newsItems = array_slice($relatedNewsBeritaSatu ?? [], 0, 4);
+  // 1. News items from BeritaSatu API (tag: satu-inspirasi, skip index 0, max 4)
+  $newsItems = array_slice($relatedNewsBeritaSatu ?? [], 1, 4);
   $newsMoreUrl = 'https://www.beritasatu.com/tag/satu-inspirasi';
 
   // 2. Highlights items from CMS ($highlights['items']), split into YouTube & Instagram Reels (max 4 each)
@@ -86,7 +86,7 @@
             </a>
           </div>
 
-          <div class="bsa-highlight-grid <?= $group['is_reels'] ? 'is-reels-grid' : ($group['key'] === 'youtube' ? 'is-youtube-grid' : '') ?>">
+          <div class="bsa-highlight-grid <?= $group['is_reels'] ? 'is-reels-grid' : ($group['key'] === 'youtube' ? 'is-youtube-grid' : ($group['key'] === 'news' ? 'is-news-grid' : '')) ?>">
             <?php foreach ($group['items'] as $item):
               if ($group['key'] === 'news') {
                   $rawImg = $item['image'] ?? '';

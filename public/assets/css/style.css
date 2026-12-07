@@ -6065,7 +6065,8 @@ img[alt="BTV"].map-brand-logo {
   gap: 20px;
 }
 
-.bsa-highlight-grid.is-youtube-grid {
+.bsa-highlight-grid.is-youtube-grid,
+.bsa-highlight-grid.is-news-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 

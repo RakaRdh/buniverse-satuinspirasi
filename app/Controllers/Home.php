@@ -27,7 +27,7 @@ class Home extends BaseController
         $schedule = $mock->schedule;
         $gallery = $mock->gallery;
         $relatedNewsInvestor = $includeNews ? ($this->fetchNewsFromPortal('investor', 4) ?: []) : [];
-        $relatedNewsBeritaSatu = $includeNews ? ($this->fetchNewsFromPortal('beritasatu', 4) ?: []) : [];
+        $relatedNewsBeritaSatu = $includeNews ? ($this->fetchNewsFromPortal('beritasatu', 5) ?: []) : [];
         $relatedNewsJakartaGlobe = $includeNews ? ($this->fetchNewsFromPortal('jakartaglobe', 4) ?: []) : [];
         $relatedNewsDatasatu = $includeNews ? ($this->fetchNewsFromPortal('datasatu', 4) ?: []) : [];
         $summaryNews = $includeNews ? ($this->fetchNewsFromPortal('overview', 100) ?: []) : [];
@@ -717,9 +717,9 @@ class Home extends BaseController
      * Fetch related news from external B-Universe article APIs per portal
      * Default limit is 4 items per portal.
      */
-    private function fetchNewsFromPortal(string $portal, int $limit = 4): ?array
+    private function fetchNewsFromPortal(string $portal, int $limit = 5): ?array
     {
-        $cacheKey = 'bsa_news_' . $portal . '_limit' . $limit . '_v1';
+        $cacheKey = 'bsa_news_' . $portal . '_limit' . $limit . '_v2';
         $cached = cache($cacheKey);
         if ($cached !== null) {
             return !empty($cached) ? $cached : null;
