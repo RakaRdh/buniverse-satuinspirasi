@@ -68,6 +68,8 @@
       <?php /* 5. Categories Section (Governance & Private Sector) */ ?>
       <?= $this->include('partials/categories') ?>
 
+      <?= $this->include('partials/winners') ?>
+
       <?php /* 6. Event Schedule Section */ ?>
       <?= $this->include('partials/schedule/index') ?>
 

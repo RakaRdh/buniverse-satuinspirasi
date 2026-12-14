@@ -138,21 +138,40 @@ document.addEventListener('DOMContentLoaded', () => {
     sessionStorage.removeItem('active_ids_day');
   } catch (e) {}
 
-  // 3. 3D Coverflow Carousel & Modal Lightbox
-  const galleryWrapper = document.getElementById('galleryCoverflow');
-  const galleryCards = document.querySelectorAll('.gallery-card');
-  const prevBtn = document.getElementById('galleryPrevBtn');
-  const nextBtn = document.getElementById('galleryNextBtn');
-
+  // 3. 3D Coverflow Carousel & Modal Lightbox (supports multiple carousels: Gallery & Pemenang Awards)
   const galleryModal = document.getElementById('galleryModal');
   const modalOverlay = document.getElementById('galleryModalOverlay');
   const modalClose = document.getElementById('galleryModalClose');
   const modalImg = document.getElementById('galleryModalImg');
   const modalCaption = document.getElementById('galleryModalCaption');
 
-  if (galleryCards.length > 0) {
+  const closeModal = () => {
+    if (galleryModal) {
+      galleryModal.classList.remove('is-open');
+      galleryModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  };
+
+  if (modalOverlay) modalOverlay.addEventListener('click', closeModal);
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && galleryModal && galleryModal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+
+  document.querySelectorAll('.gallery-coverflow-wrapper').forEach((galleryWrapper) => {
+    const galleryCards = galleryWrapper.querySelectorAll('.gallery-card');
+    if (galleryCards.length === 0) return;
+
+    const sectionEl = galleryWrapper.closest('section');
+    const prevBtn = sectionEl ? sectionEl.querySelector('#galleryPrevBtn, .gallery-prev-btn') : null;
+    const nextBtn = sectionEl ? sectionEl.querySelector('#galleryNextBtn, .gallery-next-btn') : null;
+
     const totalCards = galleryCards.length;
-    // Permintaan user: ketika user refresh halaman dan menuju ke section gallery, gambar yang pertama buka gede itu akan random
+    // Permintaan user: ketika user refresh halaman dan menuju ke section gallery/winners, gambar yang pertama buka gede itu akan random
     let currentIndex = Math.floor(Math.random() * totalCards);
 
     const updateCoverflow = () => {
@@ -191,13 +210,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevBtn) prevBtn.addEventListener('click', goToPrev);
     if (nextBtn) nextBtn.addEventListener('click', goToNext);
 
-    // Modal handlers
     const openModal = (card) => {
       const img = card.querySelector('img');
-      const caption = card.getAttribute('data-caption') || (img ? img.alt : '');
+      const caption = card.getAttribute('data-caption') || '';
       if (img && modalImg) {
         modalImg.src = img.src;
-        modalImg.alt = caption;
+        modalImg.alt = caption || img.alt || '';
       }
       if (modalCaption) {
         modalCaption.textContent = caption;
@@ -213,25 +231,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    const closeModal = () => {
-      if (galleryModal) {
-        galleryModal.classList.remove('is-open');
-        galleryModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-    };
-
-    if (modalOverlay) modalOverlay.addEventListener('click', closeModal);
-    if (modalClose) modalClose.addEventListener('click', closeModal);
-
-    // Drag and Touch Swipe Gesture for Coverflow Gallery
+    // Drag and Touch Swipe Gesture for Coverflow Carousel
     let startX = 0;
     let startY = 0;
     let isSwiping = false;
     let hasMoved = false;
     let wasDragging = false;
 
-    // Card click & interaction
     galleryCards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
         if (wasDragging) {
@@ -240,10 +246,8 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
         if (idx === currentIndex) {
-          // Center card clicked -> open lightbox modal
           openModal(card);
         } else {
-          // Side card clicked -> navigate to make it center
           currentIndex = idx;
           updateCoverflow();
         }
@@ -262,108 +266,89 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    if (galleryWrapper) {
-      // Touch events (Mobile)
-      galleryWrapper.addEventListener('touchstart', (e) => {
-        if (!e.touches || e.touches.length === 0) return;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        isSwiping = true;
-        hasMoved = false;
-      }, { passive: true });
+    galleryWrapper.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length === 0) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      isSwiping = true;
+      hasMoved = false;
+    }, { passive: true });
 
-      galleryWrapper.addEventListener('touchmove', (e) => {
-        if (!isSwiping || !e.touches || e.touches.length === 0) return;
-        const currentX = e.touches[0].clientX;
-        const currentY = e.touches[0].clientY;
-        const diffX = currentX - startX;
-        const diffY = currentY - startY;
+    galleryWrapper.addEventListener('touchmove', (e) => {
+      if (!isSwiping || !e.touches || e.touches.length === 0) return;
+      const currentX = e.touches[0].clientX;
+      const currentY = e.touches[0].clientY;
+      const diffX = currentX - startX;
+      const diffY = currentY - startY;
+      if (Math.abs(diffX) > 10 && Math.abs(diffX) > Math.abs(diffY)) {
+        hasMoved = true;
+      }
+    }, { passive: true });
 
-        // If horizontal swipe is dominant
-        if (Math.abs(diffX) > 10 && Math.abs(diffX) > Math.abs(diffY)) {
-          hasMoved = true;
-        }
-      }, { passive: true });
-
-      galleryWrapper.addEventListener('touchend', (e) => {
-        if (!isSwiping) return;
-        isSwiping = false;
-        if (!e.changedTouches || e.changedTouches.length === 0) return;
-        const endX = e.changedTouches[0].clientX;
-        const diffX = endX - startX;
-
-        // Swipe threshold: 35px
-        if (Math.abs(diffX) > 35) {
-          wasDragging = true;
-          setTimeout(() => { wasDragging = false; }, 80);
-          if (diffX < 0) {
-            goToNext();
-          } else {
-            goToPrev();
-          }
-        }
-      }, { passive: true });
-
-      // Mouse drag events (Desktop)
-      let isMouseDown = false;
-      let mouseStartX = 0;
-
-      galleryWrapper.addEventListener('mousedown', (e) => {
-        // Only trigger on left mouse click and not inside controls
-        if (e.button !== 0 || e.target.closest('.gallery-nav-btn')) return;
-        isMouseDown = true;
-        hasMoved = false;
-        mouseStartX = e.clientX;
-      });
-
-      window.addEventListener('mousemove', (e) => {
-        if (!isMouseDown) return;
-        const diffX = e.clientX - mouseStartX;
-        if (Math.abs(diffX) > 10) {
-          hasMoved = true;
-        }
-      });
-
-      window.addEventListener('mouseup', (e) => {
-        if (!isMouseDown) return;
-        isMouseDown = false;
-        const diffX = e.clientX - mouseStartX;
-        if (Math.abs(diffX) > 35) {
-          wasDragging = true;
-          setTimeout(() => { wasDragging = false; }, 80);
-          if (diffX < 0) {
-            goToNext();
-          } else {
-            goToPrev();
-          }
-        }
-      });
-
-      // Keyboard navigation when carousel container has focus
-      galleryWrapper.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          goToPrev();
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
+    galleryWrapper.addEventListener('touchend', (e) => {
+      if (!isSwiping) return;
+      isSwiping = false;
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      const endX = e.changedTouches[0].clientX;
+      const diffX = endX - startX;
+      if (Math.abs(diffX) > 35) {
+        wasDragging = true;
+        setTimeout(() => { wasDragging = false; }, 80);
+        if (diffX < 0) {
           goToNext();
+        } else {
+          goToPrev();
         }
-      });
-    }
+      }
+    }, { passive: true });
 
-    // Global escape key to close modal
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && galleryModal && galleryModal.classList.contains('is-open')) {
-        closeModal();
+    let isMouseDown = false;
+    let mouseStartX = 0;
+
+    galleryWrapper.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || e.target.closest('.gallery-nav-btn')) return;
+      isMouseDown = true;
+      hasMoved = false;
+      mouseStartX = e.clientX;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isMouseDown) return;
+      const diffX = e.clientX - mouseStartX;
+      if (Math.abs(diffX) > 10) {
+        hasMoved = true;
       }
     });
 
-    // Autoslide implementation for Coverflow Gallery
+    window.addEventListener('mouseup', (e) => {
+      if (!isMouseDown) return;
+      isMouseDown = false;
+      const diffX = e.clientX - mouseStartX;
+      if (Math.abs(diffX) > 35) {
+        wasDragging = true;
+        setTimeout(() => { wasDragging = false; }, 80);
+        if (diffX < 0) {
+          goToNext();
+        } else {
+          goToPrev();
+        }
+      }
+    });
+
+    galleryWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToPrev();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToNext();
+      }
+    });
+
     let autoSlideTimer = null;
     const startAutoSlide = () => {
       stopAutoSlide();
       autoSlideTimer = setInterval(() => {
-        // Jangan autoslide jika modal lightbox terbuka
         if (galleryModal && galleryModal.classList.contains('is-open')) return;
         goToNext();
       }, 4500);
@@ -376,12 +361,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // Pause autoslide on hover/interaction
     galleryWrapper.addEventListener('mouseenter', stopAutoSlide);
     galleryWrapper.addEventListener('mouseleave', startAutoSlide);
     galleryWrapper.addEventListener('touchstart', stopAutoSlide, { passive: true });
     galleryWrapper.addEventListener('touchend', () => {
-      // Resume autoslide after gesture ends
       setTimeout(startAutoSlide, 2000);
     }, { passive: true });
 
@@ -394,10 +377,9 @@ document.addEventListener('DOMContentLoaded', () => {
       nextBtn.addEventListener('mouseleave', startAutoSlide);
     }
 
-    // Initial setup
     updateCoverflow();
     startAutoSlide();
-  }
+  });
 
   // 3.1 Locations Floor Plan Lightbox Modal Trigger
   const floorPlanCard = document.getElementById('locationFloorPlanCard');

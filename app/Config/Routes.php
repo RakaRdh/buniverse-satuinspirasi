@@ -19,6 +19,7 @@ $routes->set404Override();
 
 $routes->match(['get', 'head'], '/', 'Home::index');
 $routes->get('gallery', 'Home::gallery');
+$routes->match(['get', 'head'], 'winners', 'Home::winners');
 $routes->post('api/track-ticket', 'Home::trackTicket');
 $routes->match(['get', 'post'], 'api/clear-cache', 'Home::clearCache');
 

@@ -16,6 +16,11 @@ class Home extends BaseController
         return view('gallery', $this->loadEventData(false));
     }
 
+    public function winners(): string
+    {
+        return view('winners', $this->loadEventData(false));
+    }
+
     private function loadEventData(bool $includeNews = true): array
     {
         $mock = config(MockData::class);
@@ -696,6 +701,9 @@ class Home extends BaseController
             'schedule' => $schedule,
             'gallery' => $gallery,
             'galleryImages' => $galleryImages,
+            'winnerCategories' => \App\Libraries\AwardsWinnerData::getCategories(),
+            'winnerItems' => \App\Libraries\AwardsWinnerData::getAllWinners(false),
+            'winnerCarouselItems' => \App\Libraries\AwardsWinnerData::getCarouselWinners(12),
             'relatedNews' => $relatedNews,
             'relatedNewsInvestor' => $relatedNewsInvestor,
             'relatedNewsBeritaSatu' => $relatedNewsBeritaSatu,
@@ -719,7 +727,7 @@ class Home extends BaseController
      */
     private function fetchNewsFromPortal(string $portal, int $limit = 5): ?array
     {
-        $cacheKey = 'bsa_news_' . $portal . '_limit' . $limit . '_v2';
+        $cacheKey = 'bsa_news_' . $portal . '_limit' . $limit . '_v3in';
         $cached = cache($cacheKey);
         if ($cached !== null) {
             return !empty($cached) ? $cached : null;
@@ -727,7 +735,7 @@ class Home extends BaseController
 
         $portalUrls = [
             'investor' => "https://api.investor.id/article/type=latest&num={$limit}&tag=investor-daily-summit-2026&page=1",
-            'beritasatu' => "https://api.beritasatu.com/v4/article/type:bytag/tag:satu-inspirasi/start:0/limit:{$limit}",
+            'beritasatu' => "https://api.beritasatu.com/v4/article/type:bytag/tag:beritasatu-awards-2026/start:0/limit:{$limit}",
             'jakartaglobe' => "https://api.jakartaglobe.id/apiweb-v2/search/keyword=investor-daily-summit&num={$limit}&page=0",
             'datasatu' => "http://172.20.70.195:8607/article/type:bytag/tag:investor-daily-summit/start:0/limit:{$limit}",
             'overview' => "http://172.20.70.195:8607/article/type:bytag/tag:investor-daily-summit/start:0/limit:100",

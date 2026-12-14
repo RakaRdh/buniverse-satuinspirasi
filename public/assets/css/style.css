@@ -6309,6 +6309,38 @@ img[alt="BTV"].map-brand-logo {
   margin-bottom: 32px;
 }
 
+.winners-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.winners-tab-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.winners-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.winners-tab-btn.is-active {
+  background: var(--bsa-primary-6, #ec1d23);
+  border-color: var(--bsa-primary-6, #ec1d23);
+  color: #ffffff;
+}
+
 .bsa-gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
